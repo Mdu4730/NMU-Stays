@@ -253,7 +253,7 @@ function App() {
               onClick={() => setSelected(r)}
               style={{ background: '#0A2A5E', color: 'white', border: 'none', padding: '11px', borderRadius: '8px', width: '100%', fontWeight: 'bold', marginTop: '12px', cursor: 'pointer' }}
             >
-              View Residence →
+              📍 View Residence Location →
             </button>
           </div>
         ))}
@@ -290,7 +290,7 @@ function App() {
               rel="noreferrer"
               style={{ display: 'block', textAlign: 'center', background: '#0A2A5E', color: 'white', padding: '11px', borderRadius: '8px', fontWeight: 'bold', textDecoration: 'none', marginTop: '12px' }}
             >
-              Open in Google Maps ↗
+              📍 Open in Google Maps ↗
             </a>
           </div>
         </div>
