@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
 
 const residences = [
   // ON-CAMPUS
@@ -26,6 +28,91 @@ const residences = [
   { name: '406 Govan Mbeki', area: 'Central, PE', type: 'Private - NSFAS', north: '6.3 km', south: '6.8 km - Shuttle', secondAve: '5.8 km', missionvale: '8 km', ocean: '7.2 km' },
   { name: '163 on Durban', area: 'Korsten, PE', type: 'Private - NSFAS', north: '6.5 km', south: '7 km - Shuttle', secondAve: '6 km', missionvale: '6 km - Shuttle', ocean: '7.5 km' },
 ]
+
+// LIVE MAP with a GREEN marker for the residence
+function ResidenceMap({ residence }) {
+  const mapDiv = useRef(null)
+  const [status, setStatus] = useState('Locating residence...')
+
+  useEffect(() => {
+    const map = L.map(mapDiv.current).setView([-33.9608, 25.6022], 13)
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map)
+
+    let cancelled = false
+    const onCampus = residence.type === 'On-Campus'
+    const campusName = residence.area.replace(' - On Campus', '')
+    const place = onCampus
+      ? campusName + ', Nelson Mandela University, Gqeberha'
+      : residence.area + ', Gqeberha'
+
+    const geocode = async q => {
+      const res = await fetch(
+        'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=za&q=' + encodeURIComponent(q)
+      )
+      const data = await res.json()
+      return data.length ? { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) } : null
+    }
+
+    const run = async () => {
+      try {
+        let spot = await geocode(residence.name + ', ' + place)
+        let exact = true
+        if (!spot) {
+          spot = await geocode(place)
+          exact = false
+        }
+        if (cancelled) return
+        if (!spot) {
+          setStatus('Could not find this residence on the map. Use the Google Maps button below.')
+          return
+        }
+
+        const greenIcon = L.divIcon({
+          className: '',
+          html: '<div style="width:26px;height:26px;background:#1DB954;border:4px solid white;border-radius:50%;box-shadow:0 0 0 3px rgba(29,185,84,0.45),0 2px 8px rgba(0,0,0,0.5);"></div>',
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+          popupAnchor: [0, -14],
+        })
+
+        L.marker([spot.lat, spot.lon], { icon: greenIcon })
+          .addTo(map)
+          .bindPopup('<b>' + residence.name + '</b><br>' + residence.area)
+          .openPopup()
+
+        map.setView([spot.lat, spot.lon], 16)
+        setStatus(
+          exact
+            ? 'Green marker = ' + residence.name
+            : 'Exact spot not found. The green marker shows the general area.'
+        )
+      } catch (e) {
+        if (!cancelled) setStatus('Could not load the location. Check your internet connection.')
+      }
+    }
+
+    run()
+
+    return () => {
+      cancelled = true
+      map.remove()
+    }
+  }, [residence])
+
+  return (
+    <div>
+      <div ref={mapDiv} style={{ width: '100%', height: '380px', borderRadius: '10px', zIndex: 0 }}></div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '10px', color: '#111', fontSize: '14px', fontWeight: 'bold' }}>
+        <span style={{ width: '16px', height: '16px', background: '#1DB954', borderRadius: '50%', display: 'inline-block', flexShrink: 0 }}></span>
+        <span>{status}</span>
+      </div>
+    </div>
+  )
+}
 
 function App() {
   const [search, setSearch] = useState('')
@@ -135,13 +222,7 @@ function App() {
               </button>
             </div>
 
-            <iframe
-              title={selected.name + ' map'}
-              src={'https://www.google.com/maps?q=' + mapSearch + '&output=embed'}
-              style={{ width: '100%', height: '380px', border: '0', borderRadius: '10px' }}
-              loading="lazy"
-              allowFullScreen
-            ></iframe>
+            <ResidenceMap residence={selected} />
 
             <a
               href={'https://www.google.com/maps/search/?api=1&query=' + mapSearch}
