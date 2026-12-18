@@ -14,8 +14,8 @@ const residences = [
   { name: 'Yolanda Guma Res', area: '2nd Ave Campus - On Campus', type: 'On-Campus', north: '1.5 km', south: '2 km', secondAve: '0 km - ON CAMPUS', missionvale: '11 km', ocean: '2.5 km' },
 
   // OFF-CAMPUS PRIVATE
-  { name: 'CampusKey Summerstrand', area: 'Summerstrand', type: 'Private - NSFAS', north: '1.4 km', south: '0.9 km - 10 min walk', secondAve: '2.1 km', missionvale: '13 km', ocean: '1 km' },
-  { name: 'MetroRez Central', area: 'Central, PE', type: 'Private - NSFAS', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'CampusKey Summerstrand', address: '5 9th Avenue, Summerstrand, Gqeberha', area: 'Summerstrand', type: 'Private - NSFAS', north: '1.4 km', south: '0.9 km - 10 min walk', secondAve: '2.1 km', missionvale: '13 km', ocean: '1 km' },
+  { name: 'MetroRez Central', address: '4 Peel Street, Central, Gqeberha', area: 'Central, PE', type: 'Private - NSFAS', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
   { name: 'Summerstrand Student Village', area: 'Summerstrand', type: 'Private - NSFAS', north: '1 km', south: '0.6 km - 7 min walk', secondAve: '1.8 km', missionvale: '13 km', ocean: '0.8 km' },
   { name: 'City House', area: 'Central, PE', type: 'Private - NSFAS', north: '6 km - Shuttle', south: '6.5 km - Shuttle', secondAve: '5.5 km', missionvale: '9 km', ocean: '7 km' },
   { name: 'South Point Central', area: 'Central, PE', type: 'Private - NSFAS', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
@@ -25,14 +25,66 @@ const residences = [
   { name: 'Kingdom House', area: 'Summerstrand', type: 'Private - NSFAS', north: '2 km', south: '1.5 km - 15 min walk', secondAve: '2.5 km', missionvale: '14 km', ocean: '1.8 km' },
   { name: 'Hove Court', area: 'Humewood', type: 'Private', north: '3 km', south: '2.5 km', secondAve: '3.5 km', missionvale: '12 km', ocean: '2 km' },
   { name: 'Eden Park', area: 'Summerstrand', type: 'Private', north: '1.7 km', south: '1.2 km - 15 min walk', secondAve: '2.2 km', missionvale: '13 km', ocean: '1.4 km' },
-  { name: '406 Govan Mbeki', area: 'Central, PE', type: 'Private - NSFAS', north: '6.3 km', south: '6.8 km - Shuttle', secondAve: '5.8 km', missionvale: '8 km', ocean: '7.2 km' },
-  { name: '163 on Durban', area: 'Korsten, PE', type: 'Private - NSFAS', north: '6.5 km', south: '7 km - Shuttle', secondAve: '6 km', missionvale: '6 km - Shuttle', ocean: '7.5 km' },
+  { name: '406 Govan Mbeki', address: '406 Govan Mbeki Avenue, Central, Gqeberha', area: 'Central, PE', type: 'Private - NSFAS', north: '6.3 km', south: '6.8 km - Shuttle', secondAve: '5.8 km', missionvale: '8 km', ocean: '7.2 km' },
+  { name: 'PSA', address: '163 Durban Road, Korsten, Gqeberha', area: 'Korsten, PE', type: 'Private - NSFAS', north: '6.5 km', south: '7 km - Shuttle', secondAve: '6 km', missionvale: '6 km - Shuttle', ocean: '7.5 km' },
 ]
+
+// ---------- MAP HELPERS ----------
+const geoCache = {}
+
+function geocode(q) {
+  if (!geoCache[q]) {
+    geoCache[q] = (async () => {
+      // 1st try: Nominatim (OpenStreetMap)
+      try {
+        const res = await fetch(
+          'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=za&q=' + encodeURIComponent(q)
+        )
+        if (res.ok) {
+          const d = await res.json()
+          if (d.length) return { lat: parseFloat(d[0].lat), lon: parseFloat(d[0].lon) }
+        }
+      } catch (e) {}
+      // 2nd try: Photon (backup service)
+      try {
+        const res = await fetch(
+          'https://photon.komoot.io/api/?limit=1&lat=-33.96&lon=25.6&q=' + encodeURIComponent(q)
+        )
+        if (res.ok) {
+          const d = await res.json()
+          if (d.features && d.features.length) {
+            const c = d.features[0].geometry.coordinates
+            return { lat: c[1], lon: c[0] }
+          }
+        }
+      } catch (e) {}
+      return null
+    })()
+    geoCache[q].then(v => {
+      if (!v) delete geoCache[q]
+    })
+  }
+  return geoCache[q]
+}
+
+// Approximate centres, used only if the exact place can't be found
+function fallbackCenter(r) {
+  const a = r.area
+  if (a.includes('South Campus')) return { lat: -34.001, lon: 25.669 }
+  if (a.includes('North Campus')) return { lat: -33.99, lon: 25.665 }
+  if (a.includes('2nd Ave')) return { lat: -33.983, lon: 25.67 }
+  if (a.includes('Summerstrand')) return { lat: -33.98, lon: 25.667 }
+  if (a.includes('Humewood')) return { lat: -33.976, lon: 25.653 }
+  if (a.includes('North End')) return { lat: -33.942, lon: 25.6 }
+  if (a.includes('Korsten')) return { lat: -33.91, lon: 25.573 }
+  return { lat: -33.9608, lon: 25.6122 } // Central, PE
+}
 
 // LIVE MAP with a GREEN marker for the residence
 function ResidenceMap({ residence }) {
   const mapDiv = useRef(null)
   const [status, setStatus] = useState('Locating residence...')
+  const [found, setFound] = useState(null) // null = searching, true = found, false = not found
 
   useEffect(() => {
     const map = L.map(mapDiv.current).setView([-33.9608, 25.6022], 13)
@@ -49,50 +101,49 @@ function ResidenceMap({ residence }) {
       ? campusName + ', Nelson Mandela University, Gqeberha'
       : residence.area + ', Gqeberha'
 
-    const geocode = async q => {
-      const res = await fetch(
-        'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=za&q=' + encodeURIComponent(q)
-      )
-      const data = await res.json()
-      return data.length ? { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) } : null
-    }
-
     const run = async () => {
-      try {
-        let spot = await geocode(residence.name + ', ' + place)
-        let exact = true
-        if (!spot) {
-          spot = await geocode(place)
-          exact = false
-        }
-        if (cancelled) return
-        if (!spot) {
-          setStatus('Could not find this residence on the map. Use the Google Maps button below.')
-          return
-        }
-
-        const greenIcon = L.divIcon({
-          className: '',
-          html: '<div style="width:26px;height:26px;background:#1DB954;border:4px solid white;border-radius:50%;box-shadow:0 0 0 3px rgba(29,185,84,0.45),0 2px 8px rgba(0,0,0,0.5);"></div>',
-          iconSize: [26, 26],
-          iconAnchor: [13, 13],
-          popupAnchor: [0, -14],
-        })
-
-        L.marker([spot.lat, spot.lon], { icon: greenIcon })
-          .addTo(map)
-          .bindPopup('<b>' + residence.name + '</b><br>' + residence.area)
-          .openPopup()
-
-        map.setView([spot.lat, spot.lon], 16)
-        setStatus(
-          exact
-            ? 'Green marker = ' + residence.name
-            : 'Exact spot not found. The green marker shows the general area.'
-        )
-      } catch (e) {
-        if (!cancelled) setStatus('Could not load the location. Check your internet connection.')
+      let spot = null
+      if (residence.address) {
+        spot = await geocode(residence.address + ', South Africa')
       }
+      if (!spot) {
+        spot = await geocode(residence.name + ', ' + place)
+      }
+      let exact = true
+      let zoom = 16
+
+      if (!spot) {
+        spot = await geocode(place)
+        exact = false
+        zoom = 15
+      }
+      if (!spot) {
+        spot = fallbackCenter(residence)
+        exact = false
+        zoom = 15
+      }
+      if (cancelled) return
+
+      const greenIcon = L.divIcon({
+        className: '',
+        html: '<div style="width:26px;height:26px;background:#1DB954;border:4px solid white;border-radius:50%;box-shadow:0 0 0 3px rgba(29,185,84,0.45),0 2px 8px rgba(0,0,0,0.5);"></div>',
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+        popupAnchor: [0, -14],
+      })
+
+      L.marker([spot.lat, spot.lon], { icon: greenIcon })
+        .addTo(map)
+        .bindPopup('<b>' + residence.name + '</b><br>' + residence.area)
+        .openPopup()
+
+      map.setView([spot.lat, spot.lon], zoom)
+      setFound(exact)
+      setStatus(
+        exact
+          ? '✅ Location found: ' + residence.name
+          : '⚠️ Could not load the location, please view on google for accurate location and google pictures.'
+      )
     }
 
     run()
@@ -107,9 +158,14 @@ function ResidenceMap({ residence }) {
     <div>
       <div ref={mapDiv} style={{ width: '100%', height: '380px', borderRadius: '10px', zIndex: 0 }}></div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '10px', color: '#111', fontSize: '14px', fontWeight: 'bold' }}>
-        <span style={{ width: '16px', height: '16px', background: '#1DB954', borderRadius: '50%', display: 'inline-block', flexShrink: 0 }}></span>
+        <span style={{ width: '16px', height: '16px', background: found === false ? '#F28C2E' : '#1DB954', borderRadius: '50%', display: 'inline-block', flexShrink: 0 }}></span>
         <span>{status}</span>
       </div>
+      {found === false && (
+        <div style={{ marginTop: '6px', color: '#555', fontSize: '13px' }}>
+          The green marker only shows the general area, not the exact building.
+        </div>
+      )}
     </div>
   )
 }
@@ -130,7 +186,11 @@ function App() {
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
 
   const mapSearch = selected
-    ? encodeURIComponent(selected.name + ', ' + selected.area + ', Gqeberha, South Africa')
+    ? encodeURIComponent(
+        selected.address
+          ? selected.name + ', ' + selected.address + ', South Africa'
+          : selected.name + ', ' + selected.area + ', Gqeberha, South Africa'
+      )
     : ''
 
   return (
