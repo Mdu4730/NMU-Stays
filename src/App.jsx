@@ -174,6 +174,7 @@ function App() {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('All')
   const [selected, setSelected] = useState(null)
+  const [showAbout, setShowAbout] = useState(false)
 
   const filtered = residences
     .filter(r => {
@@ -196,7 +197,7 @@ function App() {
   return (
     <div style={{ fontFamily: 'Arial', background: 'white', minHeight: '100vh', padding: '20px' }}>
       {/* HEADER */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', maxWidth: '1000px', margin: '0 auto' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', maxWidth: '1000px', margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
           <div style={{ fontSize: '70px' }}>🏠</div>
           <div>
@@ -205,6 +206,12 @@ function App() {
             <p style={{ margin: '0', fontWeight: 'bold', color: '#111' }}>All Residences Around PE for NMU Students</p>
           </div>
         </div>
+          <button
+          onClick={() => setShowAbout(true)}
+          style={{ background: '#C9A227', color: '#0A2A5E', border: 'none', padding: '12px 24px', borderRadius: '24px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}
+        >
+          ℹ️ About
+        </button>
         <div style={{ width: '105px', height: '105px', background: '#7B2CBF', borderRadius: '50%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flexShrink: '0' }}>
           <span style={{ color: 'white', fontWeight: '900', fontSize: '20px' }}>STOP</span>
           <span style={{ color: 'white', fontWeight: '900', fontSize: '20px' }}>GBV</span>
@@ -230,8 +237,8 @@ function App() {
             </button>
           ))}
         </div>
-        <p style={{ color: '#111', fontWeight: 'bold' }}>
-          {filtered.length} {filtered.length === 1 ? 'Residence' : 'Residences'} Found in Gqeberha (PE)
+        <p style={{ color: '#111', fontWeight: 'bold', background: '#FFF8E1', borderLeft: '5px solid #C9A227', padding: '10px 14px', borderRadius: '6px', fontSize: '14px', lineHeight: '1.5' }}>
+          📢 Please note: NMU has many residences. If you can't find the one you're looking for, it may be available on the NSFAS portal.
         </p>
       </div>
 
@@ -258,6 +265,46 @@ function App() {
           </div>
         ))}
       </div>
+
+      {/* ABOUT POP-UP */}
+      {showAbout && (
+        <div
+          onClick={() => setShowAbout(false)}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', zIndex: 1000 }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{ background: 'white', borderRadius: '14px', width: '100%', maxWidth: '600px', maxHeight: '95vh', overflowY: 'auto', padding: '20px', borderTop: '6px solid #C9A227' }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
+              <h2 style={{ color: '#0A2A5E', margin: '0 0 10px 0' }}>🏠 About NMU Stays</h2>
+              <button
+                onClick={() => setShowAbout(false)}
+                style={{ background: '#eee', border: 'none', borderRadius: '50%', width: '36px', height: '36px', fontSize: '18px', fontWeight: 'bold', cursor: 'pointer', flexShrink: 0 }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <p style={{ color: '#111', lineHeight: '1.6' }}>
+              Finding a place to stay as a Nelson Mandela University student shouldn't be stressful. NMU Stays brings the residences around Gqeberha together in one simple directory, covering on-campus residences as well as private and NSFAS-accredited options.
+            </p>
+            <p style={{ color: '#111', lineHeight: '1.6' }}>
+              For every residence you can see its area, its type, and its distance to North Campus, South Campus, 2nd Ave Campus, Missionvale and Ocean Sciences. You can also view its location on a live map, so you know exactly where it is before you decide.
+            </p>
+            <p style={{ color: '#555', fontSize: '13px', lineHeight: '1.5', borderTop: '1px solid #ddd', paddingTop: '10px' }}>
+              NMU Stays is an independent student directory and is not officially affiliated with Nelson Mandela University. Distances are approximate, so please confirm details, availability and NSFAS accreditation directly with the residence.
+            </p>
+
+            <button
+              onClick={() => setShowAbout(false)}
+              style={{ background: '#0A2A5E', color: 'white', border: 'none', padding: '11px', borderRadius: '8px', width: '100%', fontWeight: 'bold', marginTop: '6px', cursor: 'pointer' }}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* MAP POP-UP */}
       {selected && (
