@@ -13,20 +13,20 @@ const residences = [
   { name: 'Oceana Res', area: '2nd Ave Campus - On Campus', type: 'On-Campus', north: '1.5 km', south: '2 km', secondAve: '0 km - ON CAMPUS', missionvale: '11 km', ocean: '2.5 km' },
   { name: 'Yolanda Guma Res', area: '2nd Ave Campus - On Campus', type: 'On-Campus', north: '1.5 km', south: '2 km', secondAve: '0 km - ON CAMPUS', missionvale: '11 km', ocean: '2.5 km' },
 
-  // OFF-CAMPUS PRIVATE
-  { name: 'CampusKey Summerstrand', address: '5 9th Avenue, Summerstrand, Gqeberha', area: 'Summerstrand', type: 'Private - NSFAS', north: '1.4 km', south: '0.9 km - 10 min walk', secondAve: '2.1 km', missionvale: '13 km', ocean: '1 km' },
-  { name: 'MetroRez Central', address: '4 Peel Street, Central, Gqeberha', area: 'Central, PE', type: 'Private - NSFAS', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
-  { name: 'Summerstrand Student Village', area: 'Summerstrand', type: 'Private - NSFAS', north: '1 km', south: '0.6 km - 7 min walk', secondAve: '1.8 km', missionvale: '13 km', ocean: '0.8 km' },
-  { name: 'City House', area: 'Central, PE', type: 'Private - NSFAS', north: '6 km - Shuttle', south: '6.5 km - Shuttle', secondAve: '5.5 km', missionvale: '9 km', ocean: '7 km' },
-  { name: 'South Point Central', area: 'Central, PE', type: 'Private - NSFAS', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
-  { name: 'Scholar Suites', area: 'North End, PE', type: 'Private - NSFAS', north: '4.5 km', south: '5 km - Shuttle', secondAve: '4 km', missionvale: '7 km', ocean: '5.5 km' },
-  { name: '43 Pearson', area: 'Central, PE', type: 'Private', north: '5.7 km', south: '6.2 km - Shuttle', secondAve: '5.2 km', missionvale: '8.8 km', ocean: '6.7 km' },
-  { name: 'The Views on Cuyler', area: 'Central, PE', type: 'Private', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8 km', ocean: '6.5 km' },
-  { name: 'Kingdom House', area: 'Summerstrand', type: 'Private - NSFAS', north: '2 km', south: '1.5 km - 15 min walk', secondAve: '2.5 km', missionvale: '14 km', ocean: '1.8 km' },
-  { name: 'Hove Court', area: 'Humewood', type: 'Private', north: '3 km', south: '2.5 km', secondAve: '3.5 km', missionvale: '12 km', ocean: '2 km' },
-  { name: 'Eden Park', area: 'Summerstrand', type: 'Private', north: '1.7 km', south: '1.2 km - 15 min walk', secondAve: '2.2 km', missionvale: '13 km', ocean: '1.4 km' },
-  { name: '406 Govan Mbeki', address: '406 Govan Mbeki Avenue, Central, Gqeberha', area: 'Central, PE', type: 'Private - NSFAS', north: '6.3 km', south: '6.8 km - Shuttle', secondAve: '5.8 km', missionvale: '8 km', ocean: '7.2 km' },
-  { name: 'PSA', address: '163 Durban Road, Korsten, Gqeberha', area: 'Korsten, PE', type: 'Private - NSFAS', north: '6.5 km', south: '7 km - Shuttle', secondAve: '6 km', missionvale: '6 km - Shuttle', ocean: '7.5 km' },
+  // OFF-CAMPUS
+  { name: 'CampusKey Summerstrand', address: '5 9th Avenue, Summerstrand, Gqeberha', area: 'Summerstrand', type: 'Off-Campus', north: '1.4 km', south: '0.9 km - 10 min walk', secondAve: '2.1 km', missionvale: '13 km', ocean: '1 km' },
+  { name: 'MetroRez Central', address: '4 Peel Street, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'Summerstrand Student Village', area: 'Summerstrand', type: 'Off-Campus', north: '1 km', south: '0.6 km - 7 min walk', secondAve: '1.8 km', missionvale: '13 km', ocean: '0.8 km' },
+  { name: 'City House', area: 'Central, PE', type: 'Off-Campus', north: '6 km - Shuttle', south: '6.5 km - Shuttle', secondAve: '5.5 km', missionvale: '9 km', ocean: '7 km' },
+  { name: 'South Point Central', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'Scholar Suites', area: 'North End, PE', type: 'Off-Campus', north: '4.5 km', south: '5 km - Shuttle', secondAve: '4 km', missionvale: '7 km', ocean: '5.5 km' },
+  { name: '43 Pearson', area: 'Central, PE', type: 'Off-Campus', north: '5.7 km', south: '6.2 km - Shuttle', secondAve: '5.2 km', missionvale: '8.8 km', ocean: '6.7 km' },
+  { name: 'The Views on Cuyler', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8 km', ocean: '6.5 km' },
+  { name: 'Kingdom House', area: 'Summerstrand', type: 'Off-Campus', north: '2 km', south: '1.5 km - 15 min walk', secondAve: '2.5 km', missionvale: '14 km', ocean: '1.8 km' },
+  { name: 'Hove Court', area: 'Humewood', type: 'Off-Campus', north: '3 km', south: '2.5 km', secondAve: '3.5 km', missionvale: '12 km', ocean: '2 km' },
+  { name: 'Eden Park', area: 'Summerstrand', type: 'Off-Campus', north: '1.7 km', south: '1.2 km - 15 min walk', secondAve: '2.2 km', missionvale: '13 km', ocean: '1.4 km' },
+  { name: '406 Govan Mbeki', address: '406 Govan Mbeki Avenue, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '6.3 km', south: '6.8 km - Shuttle', secondAve: '5.8 km', missionvale: '8 km', ocean: '7.2 km' },
+  { name: '163 on Durban', address: '163 Durban Road, Korsten, Gqeberha', area: 'Korsten, PE', type: 'Off-Campus', north: '6.5 km', south: '7 km - Shuttle', secondAve: '6 km', missionvale: '6 km - Shuttle', ocean: '7.5 km' },
 ]
 
 // ---------- MAP HELPERS ----------
@@ -181,7 +181,7 @@ function App() {
       const matchesSearch = (r.name + r.area).toLowerCase().includes(search.toLowerCase())
       if (filter === 'All') return matchesSearch
       if (filter === 'On-Campus') return matchesSearch && r.type === 'On-Campus'
-      if (filter === 'Private') return matchesSearch && r.type.includes('Private')
+      if (filter === 'Off-Campus') return matchesSearch && r.type === 'Off-Campus'
       return matchesSearch
     })
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
@@ -203,7 +203,13 @@ function App() {
           <div>
             <h1 style={{ color: '#0A2A5E', fontSize: '52px', margin: '0', fontWeight: '900' }}>NMU Stays</h1>
             <div style={{ height: '3px', background: '#C9A227', margin: '5px 0' }}></div>
-            <p style={{ margin: '0', fontWeight: 'bold', color: '#111' }}>All Residences Around PE for NMU Students</p>
+            <p style={{ margin: '0', fontWeight: 'bold', color: '#111' }}>Residences Around PE for NMU Students</p>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '6px', color: '#1877F2', fontWeight: 'bold' }}>
+              Join us on Facebook
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971h-1.513c-1.491 0-1.956.931-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
+              </svg>
+            </div>
           </div>
         </div>
           <button
@@ -227,7 +233,7 @@ function App() {
           style={{ padding: '14px', width: '100%', borderRadius: '10px', border: '2px solid #0A2A5E', fontSize: '16px', boxSizing: 'border-box' }}
         />
         <div style={{ display: 'flex', gap: '10px', marginTop: '12px', flexWrap: 'wrap' }}>
-          {['All', 'On-Campus', 'Private'].map(f => (
+          {['All', 'On-Campus', 'Off-Campus'].map(f => (
             <button
               key={f}
               onClick={() => setFilter(f)}
