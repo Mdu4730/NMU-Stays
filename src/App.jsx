@@ -15,7 +15,7 @@ const residences = [
 
   // OFF-CAMPUS
   { name: 'CampusKey Summerstrand', address: '5 9th Avenue, Summerstrand, Gqeberha', area: 'Summerstrand', type: 'Off-Campus', north: '1.4 km', south: '0.9 km - 10 min walk', secondAve: '2.1 km', missionvale: '13 km', ocean: '1 km' },
-  { name: 'MetroRez Central', address: '4 Peel Street, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'MetroRez Student Accommodation', address: '4 Peel Street, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
   { name: 'Summerstrand Student Village', area: 'Summerstrand', type: 'Off-Campus', north: '1 km', south: '0.6 km - 7 min walk', secondAve: '1.8 km', missionvale: '13 km', ocean: '0.8 km' },
   { name: 'City House', area: 'Central, PE', type: 'Off-Campus', north: '6 km - Shuttle', south: '6.5 km - Shuttle', secondAve: '5.5 km', missionvale: '9 km', ocean: '7 km' },
   { name: 'South Point Central', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km - Shuttle', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
@@ -27,6 +27,19 @@ const residences = [
   { name: 'Eden Park', area: 'Summerstrand', type: 'Off-Campus', north: '1.7 km', south: '1.2 km - 15 min walk', secondAve: '2.2 km', missionvale: '13 km', ocean: '1.4 km' },
   { name: '406 Govan Mbeki', address: '406 Govan Mbeki Avenue, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '6.3 km', south: '6.8 km - Shuttle', secondAve: '5.8 km', missionvale: '8 km', ocean: '7.2 km' },
   { name: '163 on Durban', address: '163 Durban Road, Korsten, Gqeberha', area: 'Korsten, PE', type: 'Off-Campus', north: '6.5 km', south: '7 km - Shuttle', secondAve: '6 km', missionvale: '6 km - Shuttle', ocean: '7.5 km' },
+  { name: '416', address: '416 Govan Mbeki Avenue, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '6.3 km', south: '6.8 km', secondAve: '5.8 km', missionvale: '8 km', ocean: '7.2 km' },
+  { name: 'Smart Accommodation', address: '31 Havelock Street, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.7 km', south: '6.2 km', secondAve: '5.2 km', missionvale: '8.8 km', ocean: '6.7 km' },
+  { name: 'Mariska Student Residence', address: '40 Strand Street, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'Teez Student Accommodation', address: '272 Govan Mbeki Avenue, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '6 km', south: '6.5 km', secondAve: '5.5 km', missionvale: '8.5 km', ocean: '7 km' },
+  { name: 'Castle House', address: '24 Evatt Street, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'Vella Student Accommodation', address: '40 Evatt Street, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'Oceanview Student Accommodation', address: '653 Govan Mbeki Avenue, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '7.5 km', south: '8 km', secondAve: '7 km', missionvale: '7 km', ocean: '8.5 km' },
+  { name: 'Lamsa', address: '537 Govan Mbeki Avenue, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '7 km', south: '7.5 km', secondAve: '6.5 km', missionvale: '7.5 km', ocean: '8 km' },
+  { name: 'JBD Superior', address: '76 Russel Road, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5 km', south: '5.5 km', secondAve: '4.5 km', missionvale: '8.5 km', ocean: '6 km' },
+  { name: 'Laboria Residence', address: '153 Govan Mbeki Avenue, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'Gateway Residence', address: '12 Parliament Street, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'Steve Biko Residence', address: '44 Strand Street, Central, Gqeberha', area: 'Central, PE', type: 'Off-Campus', north: '5.5 km', south: '6 km', secondAve: '5 km', missionvale: '8.5 km', ocean: '6.5 km' },
+  { name: 'Varsity Park', address: '22 Prince Alfred Road, North End, Gqeberha', area: 'North End, PE', type: 'Off-Campus', north: '4.5 km', south: '5 km', secondAve: '4 km', missionvale: '7 km', ocean: '5.5 km' },
 ]
 
 // ---------- MAP HELPERS ----------
@@ -175,6 +188,8 @@ function App() {
   const [filter, setFilter] = useState('All')
   const [selected, setSelected] = useState(null)
   const [showAbout, setShowAbout] = useState(false)
+  const [showWhatsApp, setShowWhatsApp] = useState(false)
+  const [showGBV, setShowGBV] = useState(false)
 
   const filtered = residences
     .filter(r => {
@@ -204,24 +219,42 @@ function App() {
             <h1 style={{ color: '#0A2A5E', fontSize: '52px', margin: '0', fontWeight: '900' }}>NMU Stays</h1>
             <div style={{ height: '3px', background: '#C9A227', margin: '5px 0' }}></div>
             <p style={{ margin: '0', fontWeight: 'bold', color: '#111' }}>Residences Around PE for NMU Students</p>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '6px', color: '#1877F2', fontWeight: 'bold' }}>
-              Join us on Facebook
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
-                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971h-1.513c-1.491 0-1.956.931-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
-              </svg>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '6px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#1877F2', fontWeight: 'bold' }}>
+                Join us on Facebook
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+                  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971h-1.513c-1.491 0-1.956.931-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
+                </svg>
+              </div>
+              <button
+                onClick={() => setShowWhatsApp(true)}
+                title="WhatsApp us"
+                aria-label="WhatsApp us"
+                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex' }}
+              >
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+              </button>
             </div>
           </div>
         </div>
-          <button
+
+        <button
           onClick={() => setShowAbout(true)}
           style={{ background: '#C9A227', color: '#0A2A5E', border: 'none', padding: '12px 24px', borderRadius: '24px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}
         >
           ℹ️ About
         </button>
-        <div style={{ width: '105px', height: '105px', background: '#7B2CBF', borderRadius: '50%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flexShrink: '0' }}>
+        <button
+          onClick={() => setShowGBV(true)}
+          title="Read more about GBV"
+          aria-label="Stop GBV. Click to read more"
+          style={{ width: '105px', height: '105px', background: '#7B2CBF', borderRadius: '50%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flexShrink: '0', border: 'none', cursor: 'pointer', fontFamily: 'Arial', padding: 0 }}
+        >
           <span style={{ color: 'white', fontWeight: '900', fontSize: '20px' }}>STOP</span>
           <span style={{ color: 'white', fontWeight: '900', fontSize: '20px' }}>GBV</span>
-        </div>
+        </button>
       </div>
 
       {/* SEARCH + FILTERS */}
@@ -271,7 +304,85 @@ function App() {
           </div>
         ))}
       </div>
+      {/* GBV POP-UP */}
+      {showGBV && (
+        <div
+          onClick={() => setShowGBV(false)}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', zIndex: 1000 }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{ background: 'white', borderRadius: '14px', width: '100%', maxWidth: '600px', maxHeight: '95vh', overflowY: 'auto', padding: '20px', borderTop: '6px solid #7B2CBF' }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
+              <h2 style={{ color: '#7B2CBF', margin: '0 0 10px 0' }}>💜 Stop Gender-Based Violence</h2>
+              <button
+                onClick={() => setShowGBV(false)}
+                style={{ background: '#eee', border: 'none', borderRadius: '50%', width: '36px', height: '36px', fontSize: '18px', fontWeight: 'bold', cursor: 'pointer', flexShrink: 0 }}
+              >
+                ✕
+              </button>
+            </div>
 
+            <p style={{ color: '#111', lineHeight: '1.6' }}>
+              Gender-based violence (GBV) is any harm done to a person because of their gender. It includes physical, sexual, emotional and financial abuse, as well as stalking and harassment. It can happen to anyone, including students, whether in a residence, at home or in a relationship. GBV is never the survivor's fault, and no one ever deserves to be abused.
+            </p>
+            <p style={{ color: '#111', lineHeight: '1.6' }}>
+              NMU Stays stands with every student's right to feel safe where they live. If you or someone you know is being abused, please speak up and reach out to someone you trust. Looking out for each other matters too: take every report seriously and never stay silent when someone needs help. Support is free and available 24 hours a day.
+            </p>
+
+            <div style={{ background: '#F5EEFB', borderLeft: '5px solid #7B2CBF', borderRadius: '6px', padding: '12px 14px', color: '#111', fontSize: '14px', lineHeight: '1.8' }}>
+              <div style={{ fontWeight: 'bold', marginBottom: '4px' }}>Need help? Free and confidential:</div>
+              <div>📞 GBV Command Centre (24 hours): <a href="tel:0800428428" style={{ color: '#7B2CBF', fontWeight: 'bold' }}>0800 428 428</a></div>
+              <div>📱 "Please Call Me" from any cell phone: <b>*120*7867#</b></div>
+              <div>📞 Stop Gender Violence Helpline: <a href="tel:0800150150" style={{ color: '#7B2CBF', fontWeight: 'bold' }}>0800 150 150</a></div>
+              <div>🚨 Police emergency: <a href="tel:10111" style={{ color: '#7B2CBF', fontWeight: 'bold' }}>10111</a></div>
+            </div>
+
+            <button
+              onClick={() => setShowGBV(false)}
+              style={{ background: '#7B2CBF', color: 'white', border: 'none', padding: '11px', borderRadius: '8px', width: '100%', fontWeight: 'bold', marginTop: '14px', cursor: 'pointer' }}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+      {/* WHATSAPP POP-UP */}
+      {showWhatsApp && (
+        <div
+          onClick={() => setShowWhatsApp(false)}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', zIndex: 1000 }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{ background: 'white', borderRadius: '14px', width: '100%', maxWidth: '480px', padding: '20px', borderTop: '6px solid #25D366' }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
+              <h2 style={{ color: '#0A2A5E', margin: '0 0 10px 0' }}>📸 List Your Accommodation</h2>
+              <button
+                onClick={() => setShowWhatsApp(false)}
+                style={{ background: '#eee', border: 'none', borderRadius: '50%', width: '36px', height: '36px', fontSize: '18px', fontWeight: 'bold', cursor: 'pointer', flexShrink: 0 }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <p style={{ color: '#111', lineHeight: '1.6', fontSize: '16px' }}>
+              Would you like your accommodation featured on NMU Stays Facebook group? Please contact us and we'll post your photos or videos. Please note that this is a paid service. Thank you!
+            </p>
+
+            <a
+              href={'https://wa.me/27606914151?text=' + encodeURIComponent('Hi NMU Stays, I would like to have my accommodation photos/videos posted.')}
+              target="_blank"
+              rel="noreferrer"
+              style={{ display: 'block', textAlign: 'center', background: '#25D366', color: 'white', padding: '13px', borderRadius: '8px', fontWeight: 'bold', fontSize: '16px', textDecoration: 'none', marginTop: '14px' }}
+            >
+              💬 Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      )}
       {/* ABOUT POP-UP */}
       {showAbout && (
         <div
