@@ -487,6 +487,11 @@ function App() {
         {filtered.map((r, i) => (
           <div key={i} style={{ background: '#f8f8f8', padding: '16px', borderRadius: '12px', width: '300px', borderTop: '5px solid #F28C2E' }}>
             <h3 style={{ color: '#0A2A5E', margin: '0 0 5px 0' }}>{r.name}</h3>
+            {r.type === 'Off-Campus' && (
+              <p style={{ margin: '0 0 8px 0', color: '#0A2A5E', fontSize: '12px', fontWeight: 'bold', background: '#EAF1FB', padding: '6px 8px', borderRadius: '6px', lineHeight: '1.4' }}>
+                ℹ️ To apply for this accommodation, go to NSFAS Student Accommodation.
+              </p>
+            )}
             <p style={{ margin: '0 0 8px 0', color: '#111', fontWeight: 'bold' }}>📍 {r.area}</p>
             <span style={{ background: r.type === 'On-Campus' ? '#0A2A5E' : '#7B2CBF', color: 'white', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold' }}>{r.type}</span>
             <div style={{ marginTop: '12px', color: '#111', fontSize: '14px', lineHeight: '1.7' }}>
