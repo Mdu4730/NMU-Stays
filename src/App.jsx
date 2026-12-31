@@ -93,14 +93,91 @@ function fallbackCenter(r) {
   return { lat: -33.9608, lon: 25.6122 } // Central, PE
 }
 
-// LIVE MAP with a GREEN marker for the residence
+// ---------- CAMPUS + ROUTE HELPERS ----------
+const CAMPUSES = [
+  {
+    key: 'north', label: 'North Campus', short: 'North',
+    queries: ['Nelson Mandela University North Campus, Gqeberha', 'Gardham Avenue, Summerstrand, Gqeberha'],
+    fallback: { lat: -33.9915, lon: 25.665 },
+  },
+  {
+    key: 'south', label: 'South Campus', short: 'South',
+    queries: ['Nelson Mandela University South Campus, Gqeberha', 'University Way, Summerstrand, Gqeberha'],
+    fallback: { lat: -34.006, lon: 25.6665 },
+  },
+  {
+    key: 'second', label: '2nd Ave Campus', short: '2nd Ave',
+    queries: ['Nelson Mandela University Second Avenue Campus, Gqeberha', '2nd Avenue, Summerstrand, Gqeberha'],
+    fallback: { lat: -33.9855, lon: 25.67 },
+  },
+  {
+    key: 'missionvale', label: 'Missionvale Campus', short: 'Missionvale',
+    queries: ['Nelson Mandela University Missionvale Campus, Gqeberha', 'Missionvale Campus, Uitenhage Road, Gqeberha'],
+    fallback: { lat: -33.88, lon: 25.539 },
+  },
+  {
+    key: 'ocean', label: 'Ocean Sciences Campus', short: 'Ocean Sciences',
+    fixed: { lat: -34.000339, lon: 25.667085 }, // official GPS from the NMU website
+  },
+]
+
+const inGqeberha = p => !!p && p.lat < -33.8 && p.lat > -34.1 && p.lon > 25.4 && p.lon < 25.75
+
+async function getCampusSpot(c) {
+  if (c.fixed) return { spot: c.fixed, approx: false }
+  for (const q of c.queries) {
+    const g = await geocode(q)
+    if (inGqeberha(g)) return { spot: g, approx: false }
+  }
+  return { spot: c.fallback, approx: true }
+}
+
+const routeCache = {}
+
+function getRoute(from, to) {
+  const key = from.lat + ',' + from.lon + '>' + to.lat + ',' + to.lon
+  if (!routeCache[key]) {
+    routeCache[key] = (async () => {
+      try {
+        const res = await fetch(
+          'https://router.project-osrm.org/route/v1/driving/' +
+            from.lon + ',' + from.lat + ';' + to.lon + ',' + to.lat +
+            '?overview=full&geometries=geojson'
+        )
+        if (!res.ok) return null
+        const d = await res.json()
+        if (!d.routes || !d.routes.length) return null
+        const r = d.routes[0]
+        return {
+          km: r.distance / 1000,
+          min: Math.max(1, Math.round(r.duration / 60)),
+          line: r.geometry.coordinates.map(c => [c[1], c[0]]),
+        }
+      } catch (e) {
+        return null
+      }
+    })()
+    routeCache[key].then(v => {
+      if (!v) delete routeCache[key]
+    })
+  }
+  return routeCache[key]
+}
+
+// LIVE MAP: green circle for the residence + routes to all campuses
 function ResidenceMap({ residence }) {
   const mapDiv = useRef(null)
+  const mapRef = useRef(null)
+  const routeLayer = useRef(null)
   const [status, setStatus] = useState('Locating residence...')
   const [found, setFound] = useState(null) // null = searching, true = found, false = not found
+  const [routes, setRoutes] = useState(null)
+  const [routesNote, setRoutesNote] = useState('')
+  const [active, setActive] = useState(null)
 
   useEffect(() => {
     const map = L.map(mapDiv.current).setView([-33.9608, 25.6022], 13)
+    mapRef.current = map
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
@@ -145,7 +222,7 @@ function ResidenceMap({ residence }) {
         popupAnchor: [0, -14],
       })
 
-      L.marker([spot.lat, spot.lon], { icon: greenIcon })
+      L.marker([spot.lat, spot.lon], { icon: greenIcon, zIndexOffset: 1000 })
         .addTo(map)
         .bindPopup('<b>' + residence.name + '</b><br>' + residence.area)
         .openPopup()
@@ -157,19 +234,95 @@ function ResidenceMap({ residence }) {
           ? '✅ Location found: ' + residence.name
           : '⚠️ Could not load the location, please view on google for accurate location and google pictures.'
       )
+
+      if (!exact) {
+        setRoutesNote('Campus routes need the exact location. Please use the Google Maps button below.')
+        return
+      }
+
+      // ----- campuses + routes -----
+      setRoutesNote('Loading routes to the campuses...')
+      const home = { lat: spot.lat, lon: spot.lon }
+
+      const spots = []
+      for (const c of CAMPUSES) {
+        spots.push(await getCampusSpot(c))
+        if (cancelled) return
+      }
+      const routeList = await Promise.all(spots.map(s => getRoute(home, s.spot)))
+      if (cancelled) return
+
+      const list = CAMPUSES.map((c, i) => ({
+        key: c.key,
+        label: c.label,
+        short: c.short,
+        spot: spots[i].spot,
+        approx: spots[i].approx,
+        route: routeList[i],
+      }))
+
+      const campusIcon = L.divIcon({
+        className: '',
+        html: '<div style="width:18px;height:18px;background:#0A2A5E;border:3px solid white;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,0.5);"></div>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9],
+      })
+
+      list.forEach(c => {
+        L.polyline([[home.lat, home.lon], [c.spot.lat, c.spot.lon]], {
+          color: '#64748B',
+          weight: 2,
+          dashArray: '6 8',
+          opacity: 0.7,
+        }).addTo(map)
+        L.marker([c.spot.lat, c.spot.lon], { icon: campusIcon })
+          .addTo(map)
+          .bindTooltip(c.short, { permanent: true, direction: 'top', offset: [0, -8] })
+      })
+
+      let best = list[0]
+      list.forEach(c => {
+        if (c.route && (!best.route || c.route.km < best.route.km)) best = c
+      })
+
+      setRoutes({ home, list })
+      setActive(best.key)
+      setRoutesNote('')
     }
 
     run()
 
     return () => {
       cancelled = true
+      mapRef.current = null
+      routeLayer.current = null
       map.remove()
     }
   }, [residence])
 
+  // Draw the blue route for the selected campus
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !routes || !active) return
+    const c = routes.list.find(x => x.key === active)
+    if (!c) return
+
+    if (routeLayer.current) routeLayer.current.remove()
+    const group = L.layerGroup().addTo(map)
+
+    let pts = [[routes.home.lat, routes.home.lon], [c.spot.lat, c.spot.lon]]
+    if (c.route) {
+      L.polyline(c.route.line, { color: '#2563EB', weight: 6, opacity: 0.9 }).addTo(group)
+      pts = pts.concat(c.route.line)
+    }
+    routeLayer.current = group
+    map.fitBounds(pts, { padding: [40, 40] })
+  }, [active, routes])
+
   return (
     <div>
       <div ref={mapDiv} style={{ width: '100%', height: '380px', borderRadius: '10px', zIndex: 0 }}></div>
+
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '10px', color: '#111', fontSize: '14px', fontWeight: 'bold' }}>
         <span style={{ width: '16px', height: '16px', background: found === false ? '#F28C2E' : '#1DB954', borderRadius: '50%', display: 'inline-block', flexShrink: 0 }}></span>
         <span>{status}</span>
@@ -177,6 +330,49 @@ function ResidenceMap({ residence }) {
       {found === false && (
         <div style={{ marginTop: '6px', color: '#555', fontSize: '13px' }}>
           The green marker only shows the general area, not the exact building.
+        </div>
+      )}
+
+      {routesNote && (
+        <div style={{ marginTop: '10px', color: '#555', fontSize: '13px' }}>{routesNote}</div>
+      )}
+
+      {routes && (
+        <div style={{ marginTop: '14px' }}>
+          <div style={{ fontWeight: 'bold', color: '#0A2A5E', marginBottom: '8px' }}>
+            🚗 Tap a campus to see the route from this residence:
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            {routes.list.map(c => (
+              <button
+                key={c.key}
+                onClick={() => setActive(c.key)}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '10px 12px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontSize: '14px',
+                  fontWeight: 'bold',
+                  textAlign: 'left',
+                  background: active === c.key ? '#2563EB' : '#F1F5F9',
+                  color: active === c.key ? 'white' : '#111',
+                }}
+              >
+                <span>🎓 {c.label}{c.approx ? ' (approx. pin)' : ''}</span>
+                <span style={{ whiteSpace: 'nowrap' }}>
+                  {c.route ? c.route.km.toFixed(1) + ' km · ' + c.route.min + ' min' : 'Route unavailable'}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div style={{ marginTop: '8px', color: '#555', fontSize: '12px', lineHeight: '1.5' }}>
+            Distances are by road and times are for driving. Please treat them as a guide.
+          </div>
         </div>
       )}
     </div>
@@ -220,12 +416,17 @@ function App() {
             <div style={{ height: '3px', background: '#C9A227', margin: '5px 0' }}></div>
             <p style={{ margin: '0', fontWeight: 'bold', color: '#111' }}>Residences Around PE for NMU Students</p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '6px' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#1877F2', fontWeight: 'bold' }}>
+              <a
+                href="https://www.facebook.com/share/g/1ANgWqJ1D3/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noreferrer"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#1877F2', fontWeight: 'bold', textDecoration: 'none' }}
+              >
                 Join us on Facebook
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
                   <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971h-1.513c-1.491 0-1.956.931-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
                 </svg>
-              </div>
+              </a>
               <button
                 onClick={() => setShowWhatsApp(true)}
                 title="WhatsApp us"
@@ -236,16 +437,16 @@ function App() {
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                 </svg>
               </button>
+              <button
+                onClick={() => setShowAbout(true)}
+                style={{ background: '#C9A227', color: '#0A2A5E', border: 'none', height: '26px', padding: '0 12px', borderRadius: '13px', fontWeight: 'bold', fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+              >
+                ℹ️ About
+              </button>
             </div>
           </div>
         </div>
 
-        <button
-          onClick={() => setShowAbout(true)}
-          style={{ background: '#C9A227', color: '#0A2A5E', border: 'none', padding: '12px 24px', borderRadius: '24px', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer' }}
-        >
-          ℹ️ About
-        </button>
         <button
           onClick={() => setShowGBV(true)}
           title="Read more about GBV"
@@ -304,6 +505,7 @@ function App() {
           </div>
         ))}
       </div>
+
       {/* GBV POP-UP */}
       {showGBV && (
         <div
@@ -348,6 +550,7 @@ function App() {
           </div>
         </div>
       )}
+
       {/* WHATSAPP POP-UP */}
       {showWhatsApp && (
         <div
@@ -383,6 +586,7 @@ function App() {
           </div>
         </div>
       )}
+
       {/* ABOUT POP-UP */}
       {showAbout && (
         <div
@@ -404,7 +608,7 @@ function App() {
             </div>
 
             <p style={{ color: '#111', lineHeight: '1.6' }}>
-              Finding a place to stay as a Nelson Mandela University student shouldn't be stressful. NMU Stays brings the residences around Gqeberha together in one simple directory, covering on-campus residences as well as private and NSFAS-accredited options.
+              Finding a place to stay as a Nelson Mandela University student shouldn't be stressful. NMU Stays brings the residences around Gqeberha together in one simple directory, covering both on-campus and off-campus residences.
             </p>
             <p style={{ color: '#111', lineHeight: '1.6' }}>
               For every residence you can see its area, its type, and its distance to North Campus, South Campus, 2nd Ave Campus, Missionvale and Ocean Sciences. You can also view its location on a live map, so you know exactly where it is before you decide.
